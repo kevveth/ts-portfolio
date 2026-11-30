@@ -499,6 +499,11 @@ body {
 	outline: none;
 }
 
+/* .link-label is inline-flex, which drops the space before a trailing arrow. */
+.link-arrow {
+	margin-inline-start: 1ch;
+}
+
 .detail-link:focus-visible .link-label {
 	outline: 2px solid var(--brand-ink);
 	outline-offset: 2px;
@@ -883,6 +888,77 @@ html:not(.js) .contact-form {
 /* Phone navigation keeps a direct path to the project index. */
 .personal-navigation .mobile-work-link {
 	display: none;
+}
+
+/* Home: the offer first, then client work ahead of side projects. */
+.home-pitch {
+	margin-bottom: 40px;
+	font-family: var(--font-mono);
+}
+
+.home-pitch-line {
+	max-width: 36ch;
+	font-size: var(--type-body);
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.home-pitch-detail {
+	max-width: 52ch;
+	margin-top: 8px;
+	font-size: var(--type-support);
+	line-height: 1.6;
+	color: var(--muted-foreground);
+}
+
+.home-pitch-action {
+	min-height: var(--control-size);
+	margin-top: 12px;
+}
+
+.home-group-label {
+	margin-bottom: 12px;
+	font-family: var(--font-mono);
+	font-size: var(--type-support);
+	font-weight: 400;
+	line-height: var(--leading-body);
+	color: var(--muted-foreground);
+}
+
+.home-feature .work-preview-image {
+	height: 100%;
+	object-fit: cover;
+	object-position: center top;
+}
+
+.home-side-projects {
+	display: grid;
+	gap: 24px;
+}
+
+* + .home-group-label {
+	margin-top: 48px;
+}
+
+.project-preview-compact .project-preview-link {
+	display: grid;
+	grid-template-columns: 128px minmax(0, 1fr);
+	align-items: start;
+	gap: 16px;
+}
+
+.project-preview-compact .work-preview-image {
+	height: 100%;
+	object-fit: cover;
+	object-position: center top;
+}
+
+.project-preview-compact .project-preview-caption {
+	padding-top: 0;
+}
+
+.project-preview-compact .project-preview-description {
+	margin-top: 4px;
 }
 
 @media (max-width: 599px) {

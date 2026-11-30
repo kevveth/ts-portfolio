@@ -33,9 +33,12 @@ export type ProjectSection = {
 	paragraphs: readonly string[];
 };
 export type ProjectLink = { label: string; href: string };
+/** `client` work is the service on offer; `personal` covers side projects. */
+export type ProjectKind = "client" | "personal";
 export type Project = {
 	projectId: string;
 	title: string;
+	kind: ProjectKind;
 	tagline: string;
 	cover: {
 		fullSrc: string;
@@ -78,6 +81,7 @@ export const projects = [
 	{
 		projectId: "chavos-parlor",
 		title: "Chavo’s Parlor",
+		kind: "client",
 		tagline:
 			"A website for a San Diego barber shop, bringing services, hours, and Square booking together.",
 		cover: {
@@ -133,6 +137,7 @@ export const projects = [
 	{
 		projectId: "potions",
 		title: "Potions",
+		kind: "personal",
 		tagline:
 			"A little macOS menu-bar app that shows how much of my Claude and Codex usage I have left, as potion bottles.",
 		cover: {

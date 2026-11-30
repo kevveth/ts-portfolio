@@ -27,6 +27,9 @@ describe("personal homepage", () => {
 		expect(
 			screen.getByRole("link", { name: "View Chavo’s Parlor project" }),
 		).toHaveAttribute("href", "/projects/chavos-parlor");
+		expect(
+			screen.getByRole("link", { name: "start a project" }),
+		).toHaveAttribute("href", "/contact");
 		expect(document.getElementById("about")).not.toBeInTheDocument();
 		expect(screen.getByRole("link", { name: "email" })).toHaveAttribute(
 			"href",
