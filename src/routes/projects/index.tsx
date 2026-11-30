@@ -4,8 +4,7 @@ import { projects } from "#/content/projects";
 import { SITE, SITE_URL } from "#/content/site";
 
 const TITLE = `Projects | ${SITE.name}`;
-const DESCRIPTION =
-	"Selected projects and case studies: production web apps designed and built end to end.";
+const DESCRIPTION = "Selected projects and case studies.";
 
 export const Route = createFileRoute("/projects/")({
 	head: () => ({

@@ -73,6 +73,7 @@ const config = defineConfig({
 					sitemap: { exclude: true },
 				},
 				{ path: "/projects/chavos-parlor" },
+				{ path: "/projects/potions" },
 				{ path: "/projects/", sitemap: { exclude: true } },
 				{ path: "/style", sitemap: { exclude: true } },
 			],

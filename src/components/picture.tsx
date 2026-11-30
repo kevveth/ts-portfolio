@@ -13,6 +13,49 @@ type PictureProps = {
 	imgClassName?: string;
 };
 
+type ThemedPictureProps = PictureProps & {
+	/** Shown instead of `picture` while the dark theme is active. */
+	darkPicture?: ImagetoolsPicture;
+};
+
+/**
+ * Swaps in a dark-theme image with CSS, so it follows the theme toggle as
+ * well as the OS setting. Both stay lazy so the hidden one never downloads.
+ */
+export function ThemedPicture({
+	darkPicture,
+	className,
+	loading,
+	fetchPriority,
+	...props
+}: ThemedPictureProps) {
+	if (!darkPicture) {
+		return (
+			<Picture
+				{...props}
+				className={className}
+				loading={loading}
+				fetchPriority={fetchPriority}
+			/>
+		);
+	}
+	return (
+		<>
+			<Picture
+				{...props}
+				className={cn(className, "theme-light-only")}
+				loading="lazy"
+			/>
+			<Picture
+				{...props}
+				picture={darkPicture}
+				className={cn(className, "theme-dark-only")}
+				loading="lazy"
+			/>
+		</>
+	);
+}
+
 /**
  * Renders a vite-imagetools `as=picture` object with explicit dimensions so
  * images never cause layout shift. Below-the-fold images stay lazy (the

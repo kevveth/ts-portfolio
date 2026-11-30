@@ -1,5 +1,5 @@
 import { type CSSProperties, useState } from "react";
-import { Picture } from "#/components/picture";
+import { ThemedPicture } from "#/components/picture";
 import type { GalleryImage } from "#/content/projects";
 
 export function ProjectStoryGallery({
@@ -19,13 +19,20 @@ export function ProjectStoryGallery({
 				href={slide.fullSrc}
 				className="news-gallery-frame"
 				style={
-					{ "--gallery-image-position": slide.previewPosition } as CSSProperties
+					{
+						"--gallery-image-position": slide.previewPosition,
+						"--gallery-frame-aspect":
+							slide.previewFit === "contain"
+								? `${slide.picture.img.w} / ${slide.picture.img.h}`
+								: undefined,
+					} as CSSProperties
 				}
 				aria-label={`Open full image ${index + 1} of ${slides.length}: ${slide.alt}`}
 			>
-				<Picture
+				<ThemedPicture
 					key={slide.fullSrc}
 					picture={slide.picture}
+					darkPicture={slide.darkPicture}
 					alt={slide.alt}
 					sizes="(min-width: 600px) 268px, (min-width: 360px) 320px, calc(100vw - 40px)"
 					loading="eager"

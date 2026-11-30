@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Picture } from "#/components/picture";
+import { ThemedPicture } from "#/components/picture";
 import type { Project } from "#/content/projects";
 
 export function ProjectPreview({
@@ -21,8 +21,9 @@ export function ProjectPreview({
 				aria-describedby={`${project.projectId}-preview-description`}
 			>
 				<div className="work-preview">
-					<Picture
+					<ThemedPicture
 						picture={project.cover.picture}
+						darkPicture={project.cover.darkPicture}
 						alt={project.cover.alt}
 						media={imageMedia}
 						sizes="(min-width: 660px) 620px, calc(100vw - 40px)"
