@@ -785,11 +785,6 @@ html:not(.js) .contact-form {
 	justify-content: center;
 }
 
-.news-gallery-controls .detail-link:disabled {
-	opacity: 0.4;
-	cursor: default;
-}
-
 .news-date {
 	margin-bottom: 2px;
 	font-size: var(--type-fine);
@@ -823,6 +818,54 @@ html:not(.js) .contact-form {
 	align-items: flex-start;
 	gap: 8px;
 	margin-top: 24px;
+}
+
+/* Long-form case study: media on top, one readable column underneath. */
+.project-news-long {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 32px;
+	font-size: var(--type-label);
+	line-height: 1.6;
+}
+
+.project-news-long .news-gallery {
+	width: 100%;
+}
+
+.project-news-long .news-date {
+	font-size: var(--type-support);
+}
+
+.project-news-long .news-title {
+	font-size: var(--type-heading);
+	font-weight: 500;
+}
+
+.project-news-long .news-body p + p {
+	margin-top: 12px;
+}
+
+.project-news-long .news-actions {
+	flex-direction: row;
+	flex-wrap: wrap;
+	column-gap: 24px;
+	row-gap: 0;
+	margin-top: 16px;
+}
+
+.project-news-long .news-actions .detail-link {
+	min-height: var(--control-size);
+	font-size: inherit;
+}
+
+.project-news-long .news-section {
+	margin-top: 40px;
+}
+
+.project-news-long .news-section-title {
+	margin-bottom: 8px;
+	font-size: inherit;
+	font-weight: 700;
 }
 
 @media (max-width: 599px) {

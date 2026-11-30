@@ -2,12 +2,17 @@ import { type CSSProperties, useState } from "react";
 import { ThemedPicture } from "#/components/picture";
 import type { GalleryImage } from "#/content/projects";
 
+const DEFAULT_SIZES =
+	"(min-width: 600px) 268px, (min-width: 360px) 320px, calc(100vw - 40px)";
+
 export function ProjectStoryGallery({
 	slides,
 	title,
+	sizes = DEFAULT_SIZES,
 }: {
 	slides: readonly GalleryImage[];
 	title: string;
+	sizes?: string;
 }) {
 	const [index, setIndex] = useState(0);
 	const slide = slides[index];
@@ -34,42 +39,44 @@ export function ProjectStoryGallery({
 					picture={slide.picture}
 					darkPicture={slide.darkPicture}
 					alt={slide.alt}
-					sizes="(min-width: 600px) 268px, (min-width: 360px) 320px, calc(100vw - 40px)"
+					sizes={sizes}
 					loading="eager"
 					fetchPriority="high"
 					className="block h-full"
 					imgClassName="news-gallery-image"
 				/>
 			</a>
-			<figcaption className="news-gallery-controls">
-				<button
-					type="button"
-					className="detail-link"
-					aria-label="Previous image"
-					disabled={slides.length < 2}
-					onClick={() =>
-						setIndex((current) => (current - 1 + slides.length) % slides.length)
-					}
-				>
-					<span className="link-label" aria-hidden>
-						←
-					</span>
-				</button>
-				<output aria-live="polite" aria-atomic="true">
-					{index + 1} of {slides.length}
-				</output>
-				<button
-					type="button"
-					className="detail-link"
-					aria-label="Next image"
-					disabled={slides.length < 2}
-					onClick={() => setIndex((current) => (current + 1) % slides.length)}
-				>
-					<span className="link-label" aria-hidden>
-						→
-					</span>
-				</button>
-			</figcaption>
+			{slides.length > 1 ? (
+				<figcaption className="news-gallery-controls">
+					<button
+						type="button"
+						className="detail-link"
+						aria-label="Previous image"
+						onClick={() =>
+							setIndex(
+								(current) => (current - 1 + slides.length) % slides.length,
+							)
+						}
+					>
+						<span className="link-label" aria-hidden>
+							←
+						</span>
+					</button>
+					<output aria-live="polite" aria-atomic="true">
+						{index + 1} of {slides.length}
+					</output>
+					<button
+						type="button"
+						className="detail-link"
+						aria-label="Next image"
+						onClick={() => setIndex((current) => (current + 1) % slides.length)}
+					>
+						<span className="link-label" aria-hidden>
+							→
+						</span>
+					</button>
+				</figcaption>
+			) : null}
 		</figure>
 	);
 }

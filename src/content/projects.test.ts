@@ -27,9 +27,9 @@ describe("projects", () => {
 			"/media/potions/demo-dark.gif",
 		);
 		expect(project?.links).toEqual([
-			{ label: "Source on GitHub", href: "https://github.com/kevveth/potions" },
+			{ label: "source on github", href: "https://github.com/kevveth/potions" },
 			{
-				label: "Download for Mac",
+				label: "download for mac",
 				href: "https://github.com/kevveth/potions/releases/latest",
 			},
 		]);

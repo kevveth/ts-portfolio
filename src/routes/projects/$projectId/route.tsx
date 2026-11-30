@@ -2,6 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ProjectStoryGallery } from "#/components/project-story-gallery";
 import { getProject } from "#/content/projects";
 import { SITE, SITE_URL } from "#/content/site";
+import { cn } from "#/lib/utils";
 
 export const Route = createFileRoute("/projects/$projectId")({
 	loader: ({ params }) => {
@@ -45,12 +46,19 @@ export const Route = createFileRoute("/projects/$projectId")({
 
 function ProjectDetail() {
 	const project = Route.useLoaderData();
+	// Stories with sections read top to bottom: media first, then one column.
+	const isLongForm = Boolean(project.sections?.length);
 	return (
-		<article className="project-news">
+		<article className={cn("project-news", isLongForm && "project-news-long")}>
 			<ProjectStoryGallery
 				key={project.projectId}
 				slides={[project.cover, ...project.gallery]}
 				title={project.title}
+				sizes={
+					isLongForm
+						? "(min-width: 600px) 560px, calc(100vw - 40px)"
+						: undefined
+				}
 			/>
 			<div className="news-copy">
 				<header>
@@ -75,7 +83,12 @@ function ProjectDetail() {
 							className="detail-link"
 							aria-label={`Visit ${project.title} live site (opens in a new tab)`}
 						>
-							<span className="link-label">visit live site</span>
+							<span className="link-label">
+								visit live site
+								<span aria-hidden className="link-arrow">
+									↗
+								</span>
+							</span>
 						</a>
 					) : null}
 					{project.links?.map((link) => (
@@ -87,7 +100,12 @@ function ProjectDetail() {
 							className="detail-link"
 							aria-label={`${link.label} (opens in a new tab)`}
 						>
-							<span className="link-label">{link.label}</span>
+							<span className="link-label">
+								{link.label}
+								<span aria-hidden className="link-arrow">
+									↗
+								</span>
+							</span>
 						</a>
 					))}
 				</div>

@@ -155,15 +155,15 @@ export const projects = [
 		status: "live",
 		stack: ["Swift", "SwiftUI"],
 		links: [
-			{ label: "Source on GitHub", href: "https://github.com/kevveth/potions" },
+			{ label: "source on github", href: "https://github.com/kevveth/potions" },
 			{
-				label: "Download for Mac",
+				label: "download for mac",
 				href: "https://github.com/kevveth/potions/releases/latest",
 			},
 		],
 		publication: { dateTime: "2026-11", label: "11/2026" },
 		story: [
-			"A little macOS menu-bar app that shows how much of my Claude and Codex usage I have left, as potion bottles.",
+			"Potions sits in the Mac menu bar and turns each of my Claude and Codex usage limits into a bottle that drains as I work and refills when the limit resets.",
 			"Built November 27–30, 2026, in Swift and SwiftUI. Free and open source. I came up with the idea and reviewed everything; AI agents (Claude Code and Codex) wrote the spec and the code.",
 		],
 		sections: [
