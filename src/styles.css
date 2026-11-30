@@ -740,6 +740,11 @@ html:not(.js) .contact-form {
 	line-height: 1.4;
 }
 
+.dark .theme-light-only,
+:root:not(.dark) .theme-dark-only {
+	display: none;
+}
+
 .news-gallery-frame {
 	display: block;
 	aspect-ratio: var(--gallery-frame-aspect, 3 / 4);

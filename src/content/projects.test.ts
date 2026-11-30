@@ -18,11 +18,14 @@ describe("projects", () => {
 			/Git history|b96f939|unpaid project/,
 		);
 	});
-	it("serves the Potions demo as an animated GIF with its source and download links", () => {
+	it("serves the Potions demo as animated light and dark GIFs with its source and download links", () => {
 		const project = getProject("potions");
 		// Served from public/: imagetools would flatten the GIF to one frame.
 		expect(project?.cover.fullSrc).toBe("/media/potions/demo-light.gif");
 		expect(project?.cover.picture.img.src).toBe(project?.cover.fullSrc);
+		expect(project?.cover.darkPicture?.img.src).toBe(
+			"/media/potions/demo-dark.gif",
+		);
 		expect(project?.links).toEqual([
 			{ label: "Source on GitHub", href: "https://github.com/kevveth/potions" },
 			{

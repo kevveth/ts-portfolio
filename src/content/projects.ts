@@ -3,11 +3,11 @@
  * Media provenance: src/assets/chavos-parlor/README.md.
  *
  * Potions: adapted from Kenneth's approved case study, November 30, 2026.
- * public/media/potions/demo-light.gif is a byte-for-byte copy of
- * docs/images/demo-light.gif in github.com/kevveth/potions (commit 3bcdf3d):
- * a 12-second, 720 × 534 recording of the popover in Demo mode, which shows
- * made-up readings. It lives in public/ because imagetools would re-encode it
- * and drop the animation. The repo also has a matching demo-dark.gif.
+ * public/media/potions/demo-{light,dark}.gif are byte-for-byte copies of
+ * docs/images/ in github.com/kevveth/potions (commit 3bcdf3d): 12-second,
+ * 720 × 534 recordings of the popover in Demo mode, which shows made-up
+ * readings. They live in public/ because imagetools would re-encode them and
+ * drop the animation.
  */
 
 import chavosDesignSheet from "#/assets/chavos-parlor/design-sheet.png?gallery";
@@ -25,6 +25,7 @@ export type GalleryImage = {
 	previewPosition?: string;
 	/** `contain` sizes the frame to the image instead of cropping it to 3:4. */
 	previewFit?: "cover" | "contain";
+	darkPicture?: ImagetoolsPicture;
 };
 export type ProjectHighlight = { title: string; body: string };
 export type ProjectSection = {
@@ -42,6 +43,7 @@ export type Project = {
 		thumbnail: ImagetoolsPicture;
 		alt: string;
 		previewFit?: GalleryImage["previewFit"];
+		darkPicture?: ImagetoolsPicture;
 	};
 	socialImage: string;
 	socialImageAlt: string;
@@ -62,7 +64,15 @@ export type Project = {
 	gallery: readonly GalleryImage[];
 };
 
-const potionsDemo = "/media/potions/demo-light.gif";
+// The GIFs are served as-is, so their 720 × 534 size is stated here.
+const potionsDemo = {
+	sources: {},
+	img: { src: "/media/potions/demo-light.gif", w: 720, h: 534 },
+};
+const potionsDemoDark = {
+	sources: {},
+	img: { src: "/media/potions/demo-dark.gif", w: 720, h: 534 },
+};
 
 export const projects = [
 	{
@@ -126,10 +136,10 @@ export const projects = [
 		tagline:
 			"A little macOS menu-bar app that shows how much of my Claude and Codex usage I have left, as potion bottles.",
 		cover: {
-			fullSrc: potionsDemo,
-			// The GIF is served as-is, so its 720 × 534 size is stated here.
-			picture: { sources: {}, img: { src: potionsDemo, w: 720, h: 534 } },
-			thumbnail: { sources: {}, img: { src: potionsDemo, w: 720, h: 534 } },
+			fullSrc: potionsDemo.img.src,
+			picture: potionsDemo,
+			thumbnail: potionsDemo,
+			darkPicture: potionsDemoDark,
 			alt: "The Potions popover in Demo mode",
 			previewFit: "contain",
 		},
