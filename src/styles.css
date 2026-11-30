@@ -742,7 +742,7 @@ html:not(.js) .contact-form {
 
 .news-gallery-frame {
 	display: block;
-	aspect-ratio: 3 / 4;
+	aspect-ratio: var(--gallery-frame-aspect, 3 / 4);
 	overflow: hidden;
 	background: var(--media-background);
 	border: 1px solid var(--border);
@@ -795,6 +795,16 @@ html:not(.js) .contact-form {
 
 .news-body p + p {
 	margin-top: 8px;
+}
+
+.news-section {
+	margin-top: 24px;
+}
+
+.news-section-title {
+	margin-bottom: 8px;
+	font-size: inherit;
+	font-weight: 700;
 }
 
 .news-actions {

@@ -27,3 +27,16 @@ await sharp(svg(`
 <text x="64" y="548" font-size="17">Production capture</text>
 <text x="64" y="578" font-size="17">October 26, 2026</text>
 </g>`)).composite([{input:capture,left:552,top:144}]).jpeg({quality:92}).toFile(at('public/og/chavos-parlor.jpg').pathname);
+// Potions: the first frame of the Demo mode GIF, shown whole (no crop).
+const potionsFrame = await sharp(at('public/media/potions/demo-light.gif').pathname)
+  .resize(578,429).png().toBuffer();
+await sharp(svg(`
+<rect x="64" y="72" width="448" height="60" fill="#007a4b"/>
+<text x="80" y="115" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="800" font-style="italic" letter-spacing="-1">kenneth rathbun</text>
+<g fill="#161616" font-family="monospace">
+<text x="64" y="238" font-size="35">Potions</text>
+<text x="64" y="290" font-size="21">macOS menu-bar app</text>
+<text x="64" y="548" font-size="17">Demo mode recording</text>
+<text x="64" y="578" font-size="17">November 2026</text>
+</g>
+<rect x="574" y="143" width="580" height="431" fill="none" stroke="#d4d4cf" stroke-width="1"/>`)).composite([{input:potionsFrame,left:575,top:144}]).jpeg({quality:92}).toFile(at('public/og/potions.jpg').pathname);

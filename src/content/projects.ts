@@ -1,6 +1,13 @@
 /**
  * Adapted from barber-shop/docs/portfolio-case-study.md, October 26, 2026.
  * Media provenance: src/assets/chavos-parlor/README.md.
+ *
+ * Potions: adapted from Kenneth's approved case study, November 30, 2026.
+ * public/media/potions/demo-light.gif is a byte-for-byte copy of
+ * docs/images/demo-light.gif in github.com/kevveth/potions (commit 3bcdf3d):
+ * a 12-second, 720 × 534 recording of the popover in Demo mode, which shows
+ * made-up readings. It lives in public/ because imagetools would re-encode it
+ * and drop the animation. The repo also has a matching demo-dark.gif.
  */
 
 import chavosDesignSheet from "#/assets/chavos-parlor/design-sheet.png?gallery";
@@ -16,8 +23,15 @@ export type GalleryImage = {
 	alt: string;
 	caption?: string;
 	previewPosition?: string;
+	/** `contain` sizes the frame to the image instead of cropping it to 3:4. */
+	previewFit?: "cover" | "contain";
 };
 export type ProjectHighlight = { title: string; body: string };
+export type ProjectSection = {
+	heading: string;
+	paragraphs: readonly string[];
+};
+export type ProjectLink = { label: string; href: string };
 export type Project = {
 	projectId: string;
 	title: string;
@@ -27,23 +41,28 @@ export type Project = {
 		picture: ImagetoolsPicture;
 		thumbnail: ImagetoolsPicture;
 		alt: string;
+		previewFit?: GalleryImage["previewFit"];
 	};
 	socialImage: string;
 	socialImageAlt: string;
-	role: string;
+	role?: string;
 	year: string;
 	status: ProjectStatus;
 	stack: readonly string[];
 	liveUrl?: string;
+	links?: readonly ProjectLink[];
 	publication: { dateTime: string; label: string };
 	story: readonly string[];
-	summary: string;
-	implementation: string;
+	sections?: readonly ProjectSection[];
+	summary?: string;
+	implementation?: string;
 	productionConstraint?: string;
-	approach: string;
-	highlights: readonly ProjectHighlight[];
+	approach?: string;
+	highlights?: readonly ProjectHighlight[];
 	gallery: readonly GalleryImage[];
 };
+
+const potionsDemo = "/media/potions/demo-light.gif";
 
 export const projects = [
 	{
@@ -100,6 +119,76 @@ export const projects = [
 				caption: "Design system · palette, typography, and interface details",
 			},
 		],
+	},
+	{
+		projectId: "potions",
+		title: "Potions",
+		tagline:
+			"A little macOS menu-bar app that shows how much of my Claude and Codex usage I have left, as potion bottles.",
+		cover: {
+			fullSrc: potionsDemo,
+			// The GIF is served as-is, so its 720 × 534 size is stated here.
+			picture: { sources: {}, img: { src: potionsDemo, w: 720, h: 534 } },
+			thumbnail: { sources: {}, img: { src: potionsDemo, w: 720, h: 534 } },
+			alt: "The Potions popover in Demo mode",
+			previewFit: "contain",
+		},
+		socialImage: "/og/potions.jpg",
+		socialImageAlt:
+			"Potions case study by Kenneth Rathbun, with the first frame of the Potions popover in Demo mode",
+		year: "2026",
+		status: "live",
+		stack: ["Swift", "SwiftUI"],
+		links: [
+			{ label: "Source on GitHub", href: "https://github.com/kevveth/potions" },
+			{
+				label: "Download for Mac",
+				href: "https://github.com/kevveth/potions/releases/latest",
+			},
+		],
+		publication: { dateTime: "2026-11", label: "11/2026" },
+		story: [
+			"A little macOS menu-bar app that shows how much of my Claude and Codex usage I have left, as potion bottles.",
+			"Built November 27–30, 2026, in Swift and SwiftUI. Free and open source. I came up with the idea and reviewed everything; AI agents (Claude Code and Codex) wrote the spec and the code.",
+		],
+		sections: [
+			{
+				heading: "Why I made it",
+				paragraphs: [
+					"I started using Claude and Codex together through their desktop apps, and I wanted a quick way to see my usage without pulling it up in each app.",
+					"After a while, keeping an eye on it started to feel like a video game. I've been playing MapleStory Classic here and there, and running out of potions and managing my potion inventory felt a lot like managing my agents' usage. So each limit became a bottle. There's one for the 5-hour limit and one for the weekly limit, for each tool. They drain as I use them and fill back up when the limit resets.",
+				],
+			},
+			{
+				heading: "How I built it with agents",
+				paragraphs: [
+					"I pitched the idea, then used Matt Pocock's agent skills to have an agent grill me on what I was really looking for and what was actually doable. From there, the agent wrote the spec, split it into tickets, and built them one at a time. I reviewed what came back and suggested features as I used the app.",
+					"When I reviewed, I mostly ran the app to check that it looked and worked right. I'd also take a quick look at how the files were organized, to fight against overengineering. At one point an agent wanted to add a stream of liquid pouring into the bottle every time it refilled. I pushed back on that, and it came up with the bottle just filling back up instead. I liked that a lot more, so that's what shipped.",
+				],
+			},
+			{
+				heading: "A few things that came up",
+				paragraphs: [
+					"The first plan was to get Claude's usage through Claude Code's status line. Turns out the desktop app never runs status line commands, which was exactly how I was using Claude. So Potions asks the claude and codex command-line tools directly instead. In testing, those checks didn't use any tokens.",
+					"There was a shortcut: an undocumented Anthropic endpoint, using the login Claude Code saves in the Mac's Keychain. Potions doesn't use it. It never touches your logins, doesn't make any network requests of its own, and doesn't save your usage anywhere.",
+					"One morning, the big Claude bottle was just gone. If you haven't used Claude in a while, it reports the 5-hour limit as empty, and the app took that to mean there was no limit at all. Now an unused limit shows as a full bottle. The tests missed it because the fake data they use never had that case.",
+				],
+			},
+			{
+				heading: "Where it's at",
+				paragraphs: [
+					"It works, and I use it pretty often. I was honestly surprised by how good it looked once it was done. It isn't notarized by Apple, since that takes a paid developer account, so macOS will ask you to approve it the first time you open it.",
+				],
+			},
+			{
+				heading: "Looking back",
+				paragraphs: [
+					"If I did it again, I'd put more work into setting the project up for the agents from the start. That's actually my main focus right now: getting a better understanding of how agents work, and how to set up projects so they work well with them.",
+					"For Potions, I'd like to add more AI tools besides Claude and Codex, though most of them don't share their limits in a way Potions can read yet. I'd also like to polish the bottles. They look pretty cool now, but I know they could be even better. I don't have much experience designing with AI yet, but I want to get into it, maybe with 3D tools like Spline or Womp.",
+				],
+			},
+		],
+		gallery: [],
 	},
 ] as const satisfies readonly Project[];
 

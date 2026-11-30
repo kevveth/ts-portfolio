@@ -19,7 +19,13 @@ export function ProjectStoryGallery({
 				href={slide.fullSrc}
 				className="news-gallery-frame"
 				style={
-					{ "--gallery-image-position": slide.previewPosition } as CSSProperties
+					{
+						"--gallery-image-position": slide.previewPosition,
+						"--gallery-frame-aspect":
+							slide.previewFit === "contain"
+								? `${slide.picture.img.w} / ${slide.picture.img.h}`
+								: undefined,
+					} as CSSProperties
 				}
 				aria-label={`Open full image ${index + 1} of ${slides.length}: ${slide.alt}`}
 			>

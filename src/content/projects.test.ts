@@ -11,13 +11,27 @@ describe("projects", () => {
 		expect(project?.implementation).toContain(
 			"TypeScript, React, TanStack Start, and Tailwind",
 		);
-		expect(project?.highlights[0]?.body).toContain(
+		expect(project?.highlights?.[0]?.body).toContain(
 			"the Square form’s labels, keyboard navigation, and focus behavior",
 		);
 		expect(JSON.stringify(project)).not.toMatch(
 			/Git history|b96f939|unpaid project/,
 		);
 	});
+	it("serves the Potions demo as an animated GIF with its source and download links", () => {
+		const project = getProject("potions");
+		// Served from public/: imagetools would flatten the GIF to one frame.
+		expect(project?.cover.fullSrc).toBe("/media/potions/demo-light.gif");
+		expect(project?.cover.picture.img.src).toBe(project?.cover.fullSrc);
+		expect(project?.links).toEqual([
+			{ label: "Source on GitHub", href: "https://github.com/kevveth/potions" },
+			{
+				label: "Download for Mac",
+				href: "https://github.com/kevveth/potions/releases/latest",
+			},
+		]);
+	});
+
 	it("finds each project by its route id", () => {
 		for (const project of projects) {
 			expect(getProject(project.projectId)).toBe(project);

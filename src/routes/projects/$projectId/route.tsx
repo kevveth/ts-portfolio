@@ -78,7 +78,27 @@ function ProjectDetail() {
 							<span className="link-label">visit live site</span>
 						</a>
 					) : null}
+					{project.links?.map((link) => (
+						<a
+							key={link.href}
+							href={link.href}
+							target="_blank"
+							rel="noreferrer"
+							className="detail-link"
+							aria-label={`${link.label} (opens in a new tab)`}
+						>
+							<span className="link-label">{link.label}</span>
+						</a>
+					))}
 				</div>
+				{project.sections?.map((section) => (
+					<section key={section.heading} className="news-section news-body">
+						<h2 className="news-section-title">{section.heading}</h2>
+						{section.paragraphs.map((paragraph) => (
+							<p key={paragraph}>{paragraph}</p>
+						))}
+					</section>
+				))}
 			</div>
 		</article>
 	);
