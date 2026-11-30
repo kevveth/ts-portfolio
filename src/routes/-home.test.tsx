@@ -35,9 +35,9 @@ describe("personal homepage", () => {
 			"href",
 			`mailto:${SITE.email}`,
 		);
-		expect(screen.getAllByRole("link", { name: "work" })[0]).toHaveAttribute(
+		expect(screen.getByRole("link", { name: "work" })).toHaveAttribute(
 			"href",
-			"/#work",
+			"/projects",
 		);
 		expect(screen.getByRole("link", { name: "about" })).toHaveAttribute(
 			"href",
@@ -47,22 +47,11 @@ describe("personal homepage", () => {
 			"href",
 			"/contact",
 		);
-		expect(screen.getAllByRole("link", { name: "work" })[0]).toHaveAttribute(
-			"aria-current",
-			"page",
-		);
-		for (const name of ["about", "contact"]) {
+		for (const name of ["work", "about", "contact"]) {
 			expect(screen.getByRole("link", { name })).not.toHaveAttribute(
 				"aria-current",
 			);
 		}
-		expect(screen.getAllByRole("link", { name: "work" })[1]).toHaveAttribute(
-			"href",
-			"/projects",
-		);
-		expect(
-			screen.getAllByRole("link", { name: "work" })[1],
-		).not.toHaveAttribute("aria-current");
 		expect(document.getElementById("work")).toBeInTheDocument();
 
 		expect(document.getElementById("contact")).toBeInTheDocument();
@@ -81,33 +70,22 @@ describe("personal homepage", () => {
 	});
 
 	it.each([
-		["/", "work"],
-		["/#work", "work"],
+		["/", null],
 		["/about", "about"],
 		["/contact", "contact"],
 		["/projects", "work"],
 		["/projects/chavos-parlor", "work"],
 	])("marks the current navigation section at %s", async (initialEntry, current) => {
 		await renderWithRouter(<SiteNavigation />, initialEntry);
-		expect(screen.getAllByRole("link", { name: "work" })[0]).toHaveAttribute(
+		expect(screen.getByRole("link", { name: "work" })).toHaveAttribute(
 			"href",
-			"/#work",
-		);
-		expect(screen.getByRole("link", { name: "contact" })).toHaveAttribute(
-			"href",
-			"/contact",
+			"/projects",
 		);
 		for (const name of ["work", "about", "contact"]) {
-			const links = screen.getAllByRole("link", { name });
-			for (const link of links) {
-				const isMobileHomeWork =
-					name === "work" &&
-					(initialEntry === "/" || initialEntry === "/#work") &&
-					link.classList.contains("mobile-work-link");
-				if (name === current && !isMobileHomeWork)
-					expect(link).toHaveAttribute("aria-current", "page");
-				else expect(link).not.toHaveAttribute("aria-current");
-			}
+			const link = screen.getByRole("link", { name });
+			if (name === current)
+				expect(link).toHaveAttribute("aria-current", "page");
+			else expect(link).not.toHaveAttribute("aria-current");
 		}
 	});
 

@@ -840,54 +840,64 @@ html:not(.js) .contact-form {
 		justify-self: center;
 	}
 }
-.project-index-intro {
-	margin-bottom: 32px;
+/* Work: a text index of every project, the same at every width. */
+.project-index {
+	font-family: var(--font-mono);
+	font-size: var(--type-support);
+	line-height: 1.6;
 }
 
-.project-name-list {
-	display: none;
+.project-index-list {
+	--project-list-border: color-mix(in srgb, var(--foreground) 18%, var(--background));
+	margin-top: 12px;
+	border-top: 1px solid var(--project-list-border);
 }
 
-.project-gallery {
+.project-index-row {
+	display: block;
+	padding-block: 16px;
+	border-bottom: 1px solid var(--project-list-border);
+}
+
+.project-index-row article {
 	display: grid;
-	grid-auto-flow: column;
-	grid-auto-columns: minmax(var(--control-size), 1fr);
-	grid-template-rows: minmax(0, 1fr);
-	gap: 2px;
-	overflow-x: auto;
-	scrollbar-width: thin;
+	grid-template-columns: 128px minmax(0, 1fr);
+	column-gap: 16px;
 }
 
-.project-gallery .project-preview {
-	min-width: 0;
-	min-height: 0;
+.project-index-meta {
+	grid-row: span 2;
+	display: flex;
+	flex-direction: column;
+	color: var(--muted-foreground);
 }
 
-.project-gallery .work-preview-image {
-	height: 100%;
-	object-fit: cover;
-	object-position: center top;
+.project-index-title {
+	margin-inline: -2px;
+	font-size: var(--type-label);
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.project-index-tagline {
+	max-width: 60ch;
+	margin-top: 4px;
+	color: var(--muted-foreground);
+}
+
+.project-index-row:is(:hover, :focus-visible) .link-label {
+	background: var(--brand);
+	color: var(--brand-foreground);
+}
+
+.project-index-row:focus-visible {
+	outline: 2px solid var(--brand-ink);
+	outline-offset: 4px;
 }
 
 #work,
 #contact {
 	scroll-margin-top: 24px;
-}
-
-@media (max-width: 599px) {
-	.personal-header {
-		padding-top: 48px;
-		padding-bottom: 40px;
-	}
-
-	.site-name {
-		font-size: clamp(0.875rem, calc(15vw - 26px), 1.625rem);
-	}
-}
-
-/* Phone navigation keeps a direct path to the project index. */
-.personal-navigation .mobile-work-link {
-	display: none;
 }
 
 /* Home: the offer first, then client work ahead of side projects. */
@@ -962,43 +972,26 @@ html:not(.js) .contact-form {
 }
 
 @media (max-width: 599px) {
-	.project-index-intro {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
+	.personal-header {
+		padding-top: 48px;
+		padding-bottom: 40px;
 	}
 
-	.project-index .project-gallery {
-		display: none;
+	.site-name {
+		font-size: clamp(0.875rem, calc(15vw - 26px), 1.625rem);
+	}
+}
+
+@media (max-width: 599px) {
+	.project-index-row article {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.project-name-list {
-		--project-list-border: color-mix(in srgb, var(--foreground) 18%, var(--background));
-		display: block;
-		margin-inline: calc(var(--page-inset) / -2);
-		border-top: 1px solid var(--project-list-border);
-		font-family: var(--font-mono);
-		font-size: 13px;
-		line-height: 1.08;
-		text-transform: lowercase;
-	}
-
-	.project-name-list a {
-		display: flex;
-		align-items: center;
-		min-height: 48px;
-		padding: 16px;
-		border-bottom: 1px solid var(--project-list-border);
-	}
-
-	.project-name-list a:focus-visible {
-		outline: 2px solid var(--brand-ink);
-		outline-offset: -2px;
+	.project-index-meta {
+		grid-row: auto;
+		flex-direction: row;
+		gap: 12px;
+		margin-bottom: 4px;
 	}
 
 	body:has(.personal-home) .personal-header {
@@ -1031,14 +1024,6 @@ html:not(.js) .contact-form {
 	.personal-footer .personal-navigation a,
 	.personal-footer .detail-link {
 		min-height: var(--control-size);
-	}
-
-	.personal-navigation .desktop-work-link {
-		display: none;
-	}
-
-	.personal-navigation .mobile-work-link {
-		display: inline-flex;
 	}
 
 	.personal-footer address {

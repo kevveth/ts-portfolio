@@ -1,10 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ProjectPreview } from "#/components/project-preview";
-import { projects } from "#/content/projects";
+import { type ProjectKind, projects } from "#/content/projects";
 import { SITE, SITE_URL } from "#/content/site";
 
 const TITLE = `Projects | ${SITE.name}`;
 const DESCRIPTION = "Selected projects and case studies.";
+
+const KIND_LABEL: Record<ProjectKind, string> = {
+	client: "client site",
+	personal: "side project",
+};
 
 export const Route = createFileRoute("/projects/")({
 	head: () => ({
@@ -20,34 +24,35 @@ export const Route = createFileRoute("/projects/")({
 	component: ProjectsIndex,
 });
 
+/** A text index, the same at every width; the home page carries the imagery. */
 function ProjectsIndex() {
 	return (
 		<div className="site-frame project-index">
-			<header className="project-index-intro">
-				<h1 className="page-title">Selected work</h1>
-			</header>
-			<ul className="project-name-list" aria-label="Projects">
+			<h1 className="index-label">Work</h1>
+			<ul className="project-index-list">
 				{projects.map((project) => (
 					<li key={project.projectId}>
 						<Link
 							to="/projects/$projectId"
 							params={{ projectId: project.projectId }}
+							className="project-index-row"
 						>
-							{project.title}
+							<article>
+								<p className="project-index-meta">
+									<time dateTime={project.publication.dateTime}>
+										{project.year}
+									</time>
+									<span>{KIND_LABEL[project.kind]}</span>
+								</p>
+								<h2 className="project-index-title">
+									<span className="link-label">{project.title}</span>
+								</h2>
+								<p className="project-index-tagline">{project.tagline}</p>
+							</article>
 						</Link>
 					</li>
 				))}
 			</ul>
-			<div className="project-gallery">
-				{projects.map((project) => (
-					<ProjectPreview
-						key={project.projectId}
-						project={project}
-						headingAs="h2"
-						imageMedia="(min-width: 600px)"
-					/>
-				))}
-			</div>
 		</div>
 	);
 }
