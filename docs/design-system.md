@@ -80,8 +80,9 @@ a small mono label, not a large title. Interface words are lowercase.
 - Work (`/projects`): a text index, one bordered row per project (year, kind,
   title, tagline). The same at every width; the home page carries the images.
 - Case study: short stories use two columns (gallery beside the text). A story
-  with `sections` switches to the long form: media full width on top, one
-  column of 14px text underneath (about 65 characters a line).
+  with `sections` switches to the long form, one column of 14px text (about 65
+  characters a line): title and intro first, then the media at full width,
+  then the sections.
 - Every tappable link or control is at least `--control-size` tall.
 - The header holds only the name, the lamp, and the byline. Navigation lives
   in the footer.
@@ -101,6 +102,9 @@ a small mono label, not a large title. Interface words are lowercase.
 - With reduced motion, the reveal is skipped and everything else collapses
   to near zero. Keep that for anything new.
 - Don't add entrance animations, parallax, or scroll effects.
+- Animated demos (GIFs) never play on their own. Show a first-frame still for
+  each theme and a "play demo" button that swaps in the GIF (see
+  `animation` in `src/content/projects.ts`).
 
 ## Components: which to use
 
@@ -128,7 +132,8 @@ shipped look or use the classes above.
 
 - Hover and focus on links: the label fills with `--brand` and
   `--brand-foreground`. Focus adds a `--brand-ink` outline.
-- Current page: bold, no color change.
+- Current page: bold, no color change. Inside a case study, "work" stays bold
+  with `aria-current="location"`; only `/projects` itself is `"page"`.
 - Errors: a sentence under the field plus `aria-invalid`. Never color alone.
 
 ## Voice
