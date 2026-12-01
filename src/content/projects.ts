@@ -7,7 +7,9 @@
  * docs/images/ in github.com/kevveth/potions (commit 3bcdf3d): 12-second,
  * 720 × 534 recordings of the popover in Demo mode, which shows made-up
  * readings. They live in public/ because imagetools would re-encode them and
- * drop the animation.
+ * drop the animation. src/assets/potions/demo-still-{light,dark}.png are their
+ * first frames (extracted with ffmpeg); the case study shows those stills and
+ * plays a GIF only when asked, so nothing loops on its own.
  */
 
 import chavosDesignSheet from "#/assets/chavos-parlor/design-sheet.png?gallery";
@@ -15,6 +17,8 @@ import chavosDesignSheetFull from "#/assets/chavos-parlor/design-sheet.png?url";
 import chavosDesktop from "#/assets/chavos-parlor/production-desktop.png?hero";
 import chavosThumbnail from "#/assets/chavos-parlor/production-desktop.png?thumb";
 import chavosDesktopFull from "#/assets/chavos-parlor/production-desktop.png?url";
+import potionsStillDark from "#/assets/potions/demo-still-dark.png?thumb";
+import potionsStill from "#/assets/potions/demo-still-light.png?thumb";
 
 export type ProjectStatus = "live" | "prototype" | "private";
 export type GalleryImage = {
@@ -26,6 +30,11 @@ export type GalleryImage = {
 	/** `contain` sizes the frame to the image instead of cropping it to 3:4. */
 	previewFit?: "cover" | "contain";
 	darkPicture?: ImagetoolsPicture;
+	/**
+	 * An animated demo. `picture` and `darkPicture` are its first-frame stills;
+	 * these GIFs play only when the visitor asks.
+	 */
+	animation?: { src: string; darkSrc?: string };
 };
 export type ProjectHighlight = { title: string; body: string };
 export type ProjectSection = {
@@ -33,9 +42,12 @@ export type ProjectSection = {
 	paragraphs: readonly string[];
 };
 export type ProjectLink = { label: string; href: string };
+/** `client` work is the service on offer; `personal` covers side projects. */
+export type ProjectKind = "client" | "personal";
 export type Project = {
 	projectId: string;
 	title: string;
+	kind: ProjectKind;
 	tagline: string;
 	cover: {
 		fullSrc: string;
@@ -44,6 +56,7 @@ export type Project = {
 		alt: string;
 		previewFit?: GalleryImage["previewFit"];
 		darkPicture?: ImagetoolsPicture;
+		animation?: GalleryImage["animation"];
 	};
 	socialImage: string;
 	socialImageAlt: string;
@@ -64,20 +77,16 @@ export type Project = {
 	gallery: readonly GalleryImage[];
 };
 
-// The GIFs are served as-is, so their 720 × 534 size is stated here.
 const potionsDemo = {
-	sources: {},
-	img: { src: "/media/potions/demo-light.gif", w: 720, h: 534 },
-};
-const potionsDemoDark = {
-	sources: {},
-	img: { src: "/media/potions/demo-dark.gif", w: 720, h: 534 },
+	src: "/media/potions/demo-light.gif",
+	darkSrc: "/media/potions/demo-dark.gif",
 };
 
 export const projects = [
 	{
 		projectId: "chavos-parlor",
 		title: "Chavo’s Parlor",
+		kind: "client",
 		tagline:
 			"A website for a San Diego barber shop, bringing services, hours, and Square booking together.",
 		cover: {
@@ -133,13 +142,15 @@ export const projects = [
 	{
 		projectId: "potions",
 		title: "Potions",
+		kind: "personal",
 		tagline:
 			"A little macOS menu-bar app that shows how much of my Claude and Codex usage I have left, as potion bottles.",
 		cover: {
-			fullSrc: potionsDemo.img.src,
-			picture: potionsDemo,
-			thumbnail: potionsDemo,
-			darkPicture: potionsDemoDark,
+			fullSrc: potionsDemo.src,
+			picture: potionsStill,
+			thumbnail: potionsStill,
+			darkPicture: potionsStillDark,
+			animation: potionsDemo,
 			alt: "The Potions popover in Demo mode",
 			previewFit: "contain",
 		},
@@ -150,15 +161,15 @@ export const projects = [
 		status: "live",
 		stack: ["Swift", "SwiftUI"],
 		links: [
-			{ label: "Source on GitHub", href: "https://github.com/kevveth/potions" },
+			{ label: "source on github", href: "https://github.com/kevveth/potions" },
 			{
-				label: "Download for Mac",
+				label: "download for mac",
 				href: "https://github.com/kevveth/potions/releases/latest",
 			},
 		],
 		publication: { dateTime: "2026-11", label: "11/2026" },
 		story: [
-			"A little macOS menu-bar app that shows how much of my Claude and Codex usage I have left, as potion bottles.",
+			"Potions sits in the Mac menu bar and turns the five-hour and weekly limits I track for Claude and Codex into bottles that drain as I work and refill when each limit resets.",
 			"Built November 27–30, 2026, in Swift and SwiftUI. Free and open source. I came up with the idea and reviewed everything; AI agents (Claude Code and Codex) wrote the spec and the code.",
 		],
 		sections: [

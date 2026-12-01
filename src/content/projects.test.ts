@@ -18,18 +18,21 @@ describe("projects", () => {
 			/Git history|b96f939|unpaid project/,
 		);
 	});
-	it("serves the Potions demo as animated light and dark GIFs with its source and download links", () => {
+	it("shows the Potions demo as stills, with light and dark GIFs on request and its source and download links", () => {
 		const project = getProject("potions");
 		// Served from public/: imagetools would flatten the GIF to one frame.
-		expect(project?.cover.fullSrc).toBe("/media/potions/demo-light.gif");
-		expect(project?.cover.picture.img.src).toBe(project?.cover.fullSrc);
-		expect(project?.cover.darkPicture?.img.src).toBe(
-			"/media/potions/demo-dark.gif",
-		);
+		expect(project?.cover.animation).toEqual({
+			src: "/media/potions/demo-light.gif",
+			darkSrc: "/media/potions/demo-dark.gif",
+		});
+		expect(project?.cover.fullSrc).toBe(project?.cover.animation?.src);
+		// The stills go through imagetools, so neither is a GIF.
+		expect(project?.cover.picture.img.src).not.toMatch(/\.gif$/);
+		expect(project?.cover.darkPicture?.img.src).not.toMatch(/\.gif$/);
 		expect(project?.links).toEqual([
-			{ label: "Source on GitHub", href: "https://github.com/kevveth/potions" },
+			{ label: "source on github", href: "https://github.com/kevveth/potions" },
 			{
-				label: "Download for Mac",
+				label: "download for mac",
 				href: "https://github.com/kevveth/potions/releases/latest",
 			},
 		]);

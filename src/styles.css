@@ -364,7 +364,7 @@ body {
 	line-height: 1.08;
 }
 
-.personal-navigation a[aria-current="page"] .navigation-label {
+.personal-navigation a[aria-current] .navigation-label {
 	font-weight: 700;
 }
 
@@ -481,7 +481,7 @@ body {
 .detail-link {
 	display: inline-flex;
 	align-items: center;
-	min-height: 28px;
+	min-height: var(--control-size);
 	margin-inline: -2px;
 	color: var(--foreground);
 	font-family: var(--font-mono);
@@ -497,6 +497,11 @@ body {
 
 .detail-link:focus-visible {
 	outline: none;
+}
+
+/* .link-label is inline-flex, which drops the space before a trailing arrow. */
+.link-arrow {
+	margin-inline-start: 1ch;
 }
 
 .detail-link:focus-visible .link-label {
@@ -776,13 +781,8 @@ html:not(.js) .contact-form {
 .news-gallery-controls .detail-link {
 	font-size: inherit;
 	cursor: pointer;
-	min-width: 28px;
+	min-width: var(--control-size);
 	justify-content: center;
-}
-
-.news-gallery-controls .detail-link:disabled {
-	opacity: 0.4;
-	cursor: default;
 }
 
 .news-date {
@@ -820,12 +820,53 @@ html:not(.js) .contact-form {
 	margin-top: 24px;
 }
 
-@media (max-width: 599px) {
-	.news-gallery-controls .detail-link {
-		min-width: var(--control-size);
-		min-height: var(--control-size);
-	}
+/* Long-form case study: media on top, one readable column underneath. */
+.project-news-long {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 32px;
+	font-size: var(--type-label);
+	line-height: 1.6;
+}
 
+.project-news-long .news-gallery {
+	width: 100%;
+	margin-top: 32px;
+}
+
+.project-news-long .news-gallery-controls {
+	font-size: var(--type-support);
+}
+
+.project-news-long .news-date {
+	font-size: var(--type-support);
+}
+
+.project-news-long .news-title {
+	font-size: var(--type-heading);
+	font-weight: 500;
+}
+
+.project-news-long .news-body p + p {
+	margin-top: 12px;
+}
+
+.project-news-long .news-actions {
+	flex-direction: row;
+	flex-wrap: wrap;
+	column-gap: 24px;
+	row-gap: 0;
+	margin-top: 16px;
+}
+
+.project-news-long .news-actions .detail-link {
+	font-size: inherit;
+}
+
+.project-news-long .news-section {
+	margin-top: 40px;
+}
+
+@media (max-width: 599px) {
 	.project-news {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -835,38 +876,139 @@ html:not(.js) .contact-form {
 		justify-self: center;
 	}
 }
-.project-index-intro {
-	margin-bottom: 32px;
+/* Work: a text index of every project, the same at every width. */
+.project-index {
+	font-family: var(--font-mono);
+	font-size: var(--type-support);
+	line-height: 1.6;
 }
 
-.project-name-list {
-	display: none;
+.project-index-list {
+	--project-list-border: color-mix(in srgb, var(--foreground) 18%, var(--background));
+	margin-top: 12px;
+	border-top: 1px solid var(--project-list-border);
 }
 
-.project-gallery {
+.project-index-row {
+	display: block;
+	padding-block: 16px;
+	border-bottom: 1px solid var(--project-list-border);
+}
+
+.project-index-row article {
 	display: grid;
-	grid-auto-flow: column;
-	grid-auto-columns: minmax(var(--control-size), 1fr);
-	grid-template-rows: minmax(0, 1fr);
-	gap: 2px;
-	overflow-x: auto;
-	scrollbar-width: thin;
+	grid-template-columns: 128px minmax(0, 1fr);
+	column-gap: 16px;
 }
 
-.project-gallery .project-preview {
-	min-width: 0;
-	min-height: 0;
+.project-index-meta {
+	grid-row: span 2;
+	display: flex;
+	flex-direction: column;
+	color: var(--muted-foreground);
 }
 
-.project-gallery .work-preview-image {
-	height: 100%;
-	object-fit: cover;
-	object-position: center top;
+.project-index-title {
+	margin-inline: -2px;
+	font-size: var(--type-label);
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.project-index-tagline {
+	max-width: 60ch;
+	margin-top: 4px;
+	color: var(--muted-foreground);
+}
+
+.project-index-row:is(:hover, :focus-visible) .link-label {
+	background: var(--brand);
+	color: var(--brand-foreground);
+}
+
+.project-index-row:focus-visible {
+	outline: none;
+}
+
+.project-index-row:focus-visible .link-label {
+	outline: 2px solid var(--brand-ink);
+	outline-offset: 2px;
 }
 
 #work,
 #contact {
 	scroll-margin-top: 24px;
+}
+
+/* Home: the offer first, then client work ahead of side projects. */
+.home-pitch {
+	margin-bottom: 40px;
+	font-family: var(--font-mono);
+}
+
+.home-pitch-line {
+	max-width: 36ch;
+	font-size: var(--type-body);
+	font-weight: 500;
+	line-height: 1.4;
+}
+
+.home-pitch-detail {
+	max-width: 52ch;
+	margin-top: 8px;
+	font-size: var(--type-support);
+	line-height: 1.6;
+	color: var(--muted-foreground);
+}
+
+.home-pitch-action {
+	min-height: var(--control-size);
+	margin-top: 12px;
+}
+
+.home-group-label {
+	margin-bottom: 12px;
+	font-family: var(--font-mono);
+	font-size: var(--type-support);
+	font-weight: 400;
+	line-height: var(--leading-body);
+	color: var(--muted-foreground);
+}
+
+.home-feature .work-preview-image {
+	height: 100%;
+	object-fit: cover;
+	object-position: center top;
+}
+
+.home-side-projects {
+	display: grid;
+	gap: 24px;
+}
+
+* + .home-group-label {
+	margin-top: 48px;
+}
+
+.project-preview-compact .project-preview-link {
+	display: grid;
+	grid-template-columns: 128px minmax(0, 1fr);
+	align-items: start;
+	gap: 16px;
+}
+
+.project-preview-compact .work-preview-image {
+	height: 100%;
+	object-fit: cover;
+	object-position: center top;
+}
+
+.project-preview-compact .project-preview-caption {
+	padding-top: 0;
+}
+
+.project-preview-compact .project-preview-description {
+	margin-top: 4px;
 }
 
 @media (max-width: 599px) {
@@ -880,49 +1022,16 @@ html:not(.js) .contact-form {
 	}
 }
 
-/* Phone navigation keeps a direct path to the project index. */
-.personal-navigation .mobile-work-link {
-	display: none;
-}
-
 @media (max-width: 599px) {
-	.project-index-intro {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-		white-space: nowrap;
+	.project-index-row article {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.project-index .project-gallery {
-		display: none;
-	}
-
-	.project-name-list {
-		--project-list-border: color-mix(in srgb, var(--foreground) 18%, var(--background));
-		display: block;
-		margin-inline: calc(var(--page-inset) / -2);
-		border-top: 1px solid var(--project-list-border);
-		font-family: var(--font-mono);
-		font-size: 13px;
-		line-height: 1.08;
-		text-transform: lowercase;
-	}
-
-	.project-name-list a {
-		display: flex;
-		align-items: center;
-		min-height: 48px;
-		padding: 16px;
-		border-bottom: 1px solid var(--project-list-border);
-	}
-
-	.project-name-list a:focus-visible {
-		outline: 2px solid var(--brand-ink);
-		outline-offset: -2px;
+	.project-index-meta {
+		grid-row: auto;
+		flex-direction: row;
+		gap: 12px;
+		margin-bottom: 4px;
 	}
 
 	body:has(.personal-home) .personal-header {
@@ -955,14 +1064,6 @@ html:not(.js) .contact-form {
 	.personal-footer .personal-navigation a,
 	.personal-footer .detail-link {
 		min-height: var(--control-size);
-	}
-
-	.personal-navigation .desktop-work-link {
-		display: none;
-	}
-
-	.personal-navigation .mobile-work-link {
-		display: inline-flex;
 	}
 
 	.personal-footer address {
