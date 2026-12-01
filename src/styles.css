@@ -830,6 +830,11 @@ html:not(.js) .contact-form {
 
 .project-news-long .news-gallery {
 	width: 100%;
+	margin-top: 32px;
+}
+
+.project-news-long .news-gallery-controls {
+	font-size: var(--type-support);
 }
 
 .project-news-long .news-date {

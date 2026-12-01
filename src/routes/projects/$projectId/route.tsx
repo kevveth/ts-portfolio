@@ -46,20 +46,22 @@ export const Route = createFileRoute("/projects/$projectId")({
 
 function ProjectDetail() {
 	const project = Route.useLoaderData();
-	// Stories with sections read top to bottom: media first, then one column.
+	// Stories with sections read top to bottom in one column: what it is,
+	// then the media, then the story. Short stories keep media beside the text.
 	const isLongForm = Boolean(project.sections?.length);
+	const gallery = (
+		<ProjectStoryGallery
+			key={project.projectId}
+			slides={[project.cover, ...project.gallery]}
+			title={project.title}
+			sizes={
+				isLongForm ? "(min-width: 600px) 560px, calc(100vw - 40px)" : undefined
+			}
+		/>
+	);
 	return (
 		<article className={cn("project-news", isLongForm && "project-news-long")}>
-			<ProjectStoryGallery
-				key={project.projectId}
-				slides={[project.cover, ...project.gallery]}
-				title={project.title}
-				sizes={
-					isLongForm
-						? "(min-width: 600px) 560px, calc(100vw - 40px)"
-						: undefined
-				}
-			/>
+			{isLongForm ? null : gallery}
 			<div className="news-copy">
 				<header>
 					<p className="news-date">
@@ -109,6 +111,7 @@ function ProjectDetail() {
 						</a>
 					))}
 				</div>
+				{isLongForm ? gallery : null}
 				{project.sections?.map((section) => (
 					<section key={section.heading} className="news-section news-body">
 						<h2 className="news-section-title">{section.heading}</h2>
