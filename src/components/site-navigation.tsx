@@ -4,12 +4,20 @@ export function SiteNavigation() {
 	const pathname = useLocation({
 		select: (location) => location.pathname.replace(/\/$/, "") || "/",
 	});
-	const isProject =
-		pathname === "/projects" || pathname.startsWith("/projects/");
+	const workCurrent =
+		pathname === "/projects"
+			? "page"
+			: pathname.startsWith("/projects/")
+				? "location"
+				: undefined;
 	return (
 		<div className="personal-navigation">
 			<nav aria-label="Main">
-				<Link to="/projects" aria-current={isProject ? "page" : undefined}>
+				<Link
+					to="/projects"
+					aria-current={workCurrent}
+					activeOptions={{ exact: true }}
+				>
 					<span className="navigation-label">work</span>
 				</Link>
 				<Link

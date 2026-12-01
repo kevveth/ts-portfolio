@@ -83,8 +83,12 @@ describe("personal homepage", () => {
 		);
 		for (const name of ["work", "about", "contact"]) {
 			const link = screen.getByRole("link", { name });
+			// Inside a case study, work is the section but not the page itself.
+			const expected = initialEntry.startsWith("/projects/")
+				? "location"
+				: "page";
 			if (name === current)
-				expect(link).toHaveAttribute("aria-current", "page");
+				expect(link).toHaveAttribute("aria-current", expected);
 			else expect(link).not.toHaveAttribute("aria-current");
 		}
 	});

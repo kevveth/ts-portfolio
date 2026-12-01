@@ -17,13 +17,9 @@ const IMAGE_SIZES: Record<PreviewVariant, string> = {
 
 export function ProjectPreview({
 	project,
-	headingAs: Heading = "h3",
-	imageMedia,
 	variant = "feature",
 }: {
 	project: Project;
-	headingAs?: "h2" | "h3";
-	imageMedia?: string;
 	variant?: PreviewVariant;
 }) {
 	const isFeature = variant === "feature";
@@ -43,7 +39,6 @@ export function ProjectPreview({
 						picture={project.cover.picture}
 						darkPicture={project.cover.darkPicture}
 						alt={project.cover.alt}
-						media={imageMedia}
 						sizes={IMAGE_SIZES[variant]}
 						loading="eager"
 						fetchPriority={isFeature ? "high" : undefined}
@@ -52,7 +47,7 @@ export function ProjectPreview({
 					/>
 				</div>
 				<div className="project-preview-caption">
-					<Heading className="project-preview-title">{project.title}</Heading>
+					<h3 className="project-preview-title">{project.title}</h3>
 					<p
 						id={`${project.projectId}-preview-description`}
 						className="project-preview-description"

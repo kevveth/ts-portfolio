@@ -36,6 +36,8 @@ function ProjectsIndex() {
 							to="/projects/$projectId"
 							params={{ projectId: project.projectId }}
 							className="project-index-row"
+							aria-labelledby={`${project.projectId}-index-title`}
+							aria-describedby={`${project.projectId}-index-tagline`}
 						>
 							<article>
 								<p className="project-index-meta">
@@ -45,9 +47,19 @@ function ProjectsIndex() {
 									<span>{KIND_LABEL[project.kind]}</span>
 								</p>
 								<h2 className="project-index-title">
-									<span className="link-label">{project.title}</span>
+									<span
+										id={`${project.projectId}-index-title`}
+										className="link-label"
+									>
+										{project.title}
+									</span>
 								</h2>
-								<p className="project-index-tagline">{project.tagline}</p>
+								<p
+									id={`${project.projectId}-index-tagline`}
+									className="project-index-tagline"
+								>
+									{project.tagline}
+								</p>
 							</article>
 						</Link>
 					</li>
